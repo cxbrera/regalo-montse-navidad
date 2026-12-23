@@ -113,6 +113,43 @@ h2:focus { outline: none; }
 .indice li { padding: .85rem 0; border-bottom: 1px solid var(--rosa); }
 .indice a { color: inherit; }
 
+/* ========== Nuestra historia ========== */
+html { scroll-behavior: smooth; }
+.historia { overflow: hidden; text-align: center; }
+.historia__titulo {
+  padding: 4rem 1.5rem 3rem; background: var(--noche); color: var(--crema);
+  font: italic 500 clamp(2.4rem, 11vw, 3.4rem)/1.1 var(--titulos);
+}
+.capitulo { padding: 4rem 1.5rem; }
+/* Alternan escenas de cine y páginas de álbum */
+.capitulo:nth-child(odd) { background: var(--noche); color: var(--crema); }
+.capitulo__foto {
+  position: relative; width: min(100%, 17rem); margin: 0 auto 2.5rem;
+  padding: .75rem .75rem .5rem; background: #fffaf0; color: var(--burdeos);
+  box-shadow: 0 14px 28px rgb(42 10 18 / .3); transform: rotate(-2.5deg);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1);
+}
+.capitulo:nth-child(even) .capitulo__foto { transform: rotate(2.5deg); }
+/* Cinta adhesiva */
+.capitulo__foto::before {
+  content: ""; position: absolute; top: -.8rem; left: 50%; width: 6rem; height: 1.6rem;
+  background: rgb(212 165 165 / .85); transform: translateX(-50%) rotate(3deg);
+}
+.capitulo__foto img, .capitulo__hueco { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.capitulo__hueco {
+  display: grid; place-items: center; padding: 1rem; background: #ead6cc;
+  font: 500 1.35rem var(--mano);
+}
+.capitulo__foto figcaption { padding-top: .4rem; font: 600 1.4rem/1.3 var(--mano); }
+.capitulo__texto { max-width: 28rem; margin: 0 auto; transition: opacity 1s .15s ease; }
+.capitulo__numero { font: 500 1.35rem var(--mano); color: var(--rosa); }
+.capitulo:nth-child(even) .capitulo__numero { color: var(--burdeos); }
+.capitulo h3 { font: 600 2.2rem/1.15 var(--titulos); margin-bottom: 1.25rem; }
+.capitulo__texto p + p { margin-top: 1rem; }
+.capitulo__foto.por-revelar { opacity: 0; transform: translateY(-1.5rem) rotate(-8deg) scale(1.06); }
+.capitulo__texto.por-revelar { opacity: 0; }
+.historia__continuara { padding: 3.5rem 1.5rem 4rem; font: 600 1.6rem var(--mano); color: var(--burdeos); }
+
 /* ========== Animaciones ========== */
 @keyframes aparecer { from { opacity: 0; transform: translateY(14px); } }
 

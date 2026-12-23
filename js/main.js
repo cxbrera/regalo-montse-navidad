@@ -37,6 +37,51 @@
     $("#indice").append(item);
   });
 
+  /* ---------- Nuestra historia ---------- */
+  function crear(etiqueta, clase, texto) {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+
+  datos.historia.forEach((cap) => {
+    const articulo = crear("article", "capitulo");
+    const foto = crear("figure", "capitulo__foto");
+    if (cap.foto) {
+      const img = crear("img");
+      img.src = cap.foto;
+      img.alt = cap.alt;
+      img.loading = "lazy";
+      foto.append(img);
+    } else {
+      foto.append(crear("div", "capitulo__hueco", "Aquí va una foto nuestra"));
+    }
+    foto.append(crear("figcaption", "", cap.pie));
+
+    const texto = crear("div", "capitulo__texto");
+    texto.append(crear("p", "capitulo__numero", cap.numero), crear("h3", "", cap.titulo));
+    cap.parrafos.forEach((p) => texto.append(crear("p", "", p)));
+
+    articulo.append(foto, texto);
+    $("#capitulos").append(articulo);
+  });
+
+  // Cada capítulo aparece al llegar a él. Sin soporte, se ve todo directamente.
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.remove("por-revelar");
+        observador.unobserve(entrada.target);
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll(".capitulo__foto, .capitulo__texto").forEach((el) => {
+      el.classList.add("por-revelar");
+      observador.observe(el);
+    });
+  }
+
   /* ---------- Apertura ---------- */
   const portada = $("#portada");
   const contenido = $("#contenido");
