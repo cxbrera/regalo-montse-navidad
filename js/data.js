@@ -34,7 +34,7 @@ window.DATOS = {
     { id: "linea-tiempo", nombre: "Nuestro tiempo juntos",           listo: false },
     { id: "galeria",      nombre: "Nuestras fotos",                  listo: false },
     { id: "motivos",      nombre: "Motivos por los que te quiero",    listo: true },
-    { id: "cancion",      nombre: "Nuestra canción",                 listo: false },
+    { id: "cancion",      nombre: "Nuestra canción",                 listo: true },
     { id: "juego",        nombre: "¿Cuánto nos conocemos, Peque?",   listo: true },
     { id: "carta",        nombre: "Una carta para ti",               listo: false }
   ],
@@ -105,7 +105,7 @@ window.DATOS = {
     "Incluso en los días normales, sigues siendo mi persona favorita."
   ],
   totalMotivos: 10,
-  cancion: { titulo: "", artista: "", spotify: "" },   // pega el enlace de Spotify
+  cancion: { titulo: "Eazt", artista: "Jay Wheeler", spotify: "https://open.spotify.com/track/4et8cFiIp4NPpWfULoukzc" },
   // correcta: 0 = primera opción (en la web se muestran desordenadas)
   // Frases al responder; se van turnando
   frasesAcierto: ["mu bieee", "mu biee mi bebé"],

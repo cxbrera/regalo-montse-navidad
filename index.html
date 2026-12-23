@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body class="cerrado">
 
@@ -77,7 +77,13 @@
       <ul class="sobres" id="sobres"></ul>
       <p class="motivos__cuenta" id="cuenta" aria-live="polite"></p>
     </section>
-    <section id="cancion" hidden></section>
+    <section id="cancion" class="cancion" aria-labelledby="cancion-titulo">
+      <h2 id="cancion-titulo">Nuestra canción</h2>
+      <div class="vinilo" aria-hidden="true"><span>J y M</span></div>
+      <p class="cancion__nombre" data-texto="cancion.titulo"></p>
+      <p class="cancion__artista" data-texto="cancion.artista"></p>
+      <a class="boton cancion__enlace" id="cancion-enlace" target="_blank" rel="noopener">Escuchar en Spotify</a>
+    </section>
     <section id="juego" class="juego" aria-labelledby="juego-titulo">
       <h2 id="juego-titulo">¿Cuánto nos conocemos, Peque?</h2>
       <p class="juego__paso" id="juego-paso"></p>
@@ -90,10 +96,10 @@
   </main>
 
   <!-- data.js debe cargarse siempre el primero -->
-  <script src="js/data.js?v=7"></script>
-  <script src="js/gallery.js?v=7"></script>
-  <script src="js/player.js"></script>
-  <script src="js/game.js?v=7"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/data.js?v=9"></script>
+  <script src="js/gallery.js?v=9"></script>
+  <script src="js/player.js?v=9"></script>
+  <script src="js/game.js?v=9"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
