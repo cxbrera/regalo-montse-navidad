@@ -33,7 +33,7 @@ window.DATOS = {
     { id: "historia",     nombre: "Nuestra historia",                listo: true },
     { id: "linea-tiempo", nombre: "Nuestro tiempo juntos",           listo: false },
     { id: "galeria",      nombre: "Nuestras fotos",                  listo: false },
-    { id: "motivos",      nombre: "Motivos por los que nos queremos", listo: false },
+    { id: "motivos",      nombre: "Motivos por los que te quiero",    listo: true },
     { id: "cancion",      nombre: "Nuestra canción",                 listo: false },
     { id: "juego",        nombre: "¿Cuánto nos conocemos, Peque?",   listo: false },
     { id: "carta",        nombre: "Una carta para ti",               listo: false }
@@ -82,10 +82,32 @@ window.DATOS = {
     }
   ],
   historiaFinal: "Y esto, peque, continuará.",
-  momentos: [],   // { fecha: "2025-01-25", titulo, texto }
-  fotos: [],      // { archivo: "assets/fotos/01.jpg", pie, alt }
-  motivos: [],    // "texto del motivo"
-  cancion: { titulo: "", artista: "", archivo: "assets/musica/cancion.mp3" },
-  preguntas: [],  // { pregunta, opciones: [], correcta: 0 }
+  // Línea del tiempo. fecha: "2025-01-25". Si está vacía, no se muestra ninguna fecha.
+  momentos: [
+    { fecha: "", titulo: "Parque Sur", texto: "Coincidimos por casualidad y nos flechamos." },
+    { fecha: "", titulo: "Aquella noche", texto: "Llegué a casa y me atreví a escribirte." },
+    { fecha: "2025-01-25", titulo: "Lo nuestro", texto: "Te pedí salir." }
+  ],
+  huecosMomentos: 2,   // huecos visibles para momentos por añadir; pon 0 para quitarlos
+
+  // ----- Preparado para las siguientes fases -----
+  fotos: [],      // { archivo: "assets/fotos/01.jpg", pie: "", alt: "" }
+  huecosFotos: 8,
+  motivos: [
+    "Me encantan tus ojos.",
+    "Me encanta cómo me tratas, como si fuera tu bebé.",
+    "Me gusta muchísimo lo bien que me cuidas.",
+    "Me haces sentir querido.",
+    "Siempre intentas demostrarme lo que sientes.",
+    "Me encanta tu forma de ser y todo lo que te hace única.",
+    "Contigo puedo ser yo mismo, sin tener que aparentar nada.",
+    "Hasta los momentos más sencillos contigo tienen algo especial.",
+    "Me gusta la confianza y la conexión que hemos construido juntos.",
+    "Incluso en los días normales, sigues siendo mi persona favorita."
+  ],
+  totalMotivos: 10,
+  cancion: { titulo: "", artista: "", spotify: "" },   // pega el enlace de Spotify
+  preguntas: [],  // { pregunta: "", opciones: ["", "", ""], correcta: 0 }  (0 = primera)
   carta: []       // un párrafo por línea
+
 };

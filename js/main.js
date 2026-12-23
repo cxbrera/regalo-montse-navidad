@@ -23,17 +23,18 @@
     if (el.tagName === "TIME") el.dateTime = datos.fechaInicio;
   });
 
+  const boton = $("#abrir");
+
   /* ---------- Índice ---------- */
   datos.secciones.forEach((seccion) => {
+    // Solo se ven (y aparecen en el índice) las secciones marcadas como listas
+    $("#" + seccion.id).hidden = !seccion.listo;
+    if (!seccion.listo) return;
     const item = document.createElement("li");
-    if (seccion.listo) {
-      const enlace = document.createElement("a");
-      enlace.href = "#" + seccion.id;
-      enlace.textContent = seccion.nombre;
-      item.append(enlace);
-    } else {
-      item.textContent = seccion.nombre;
-    }
+    const enlace = document.createElement("a");
+    enlace.href = "#" + seccion.id;
+    enlace.textContent = seccion.nombre;
+    item.append(enlace);
     $("#indice").append(item);
   });
 
@@ -67,6 +68,68 @@
     $("#capitulos").append(articulo);
   });
 
+  /* ---------- Línea del tiempo ---------- */
+  function pintarContador() {
+    const ahora = new Date();
+    const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    let meses = (hoy.getFullYear() - anio) * 12 + hoy.getMonth() - (mes - 1);
+    if (hoy.getDate() < dia) meses -= 1;
+    const ultimoMes = new Date(anio, mes - 1 + meses, dia);
+    const diaEnMs = 86400000;
+    const partes = [
+      [Math.floor(meses / 12), "año", "años"],
+      [meses % 12, "mes", "meses"],
+      [Math.round((hoy - ultimoMes) / diaEnMs), "día", "días"]
+    ];
+    $("#contador").replaceChildren(...partes.map(([n, uno, varios]) => {
+      const grupo = crear("div");
+      grupo.append(crear("dt", "", n === 1 ? uno : varios), crear("dd", "", String(n)));
+      return grupo;
+    }));
+    $("#total-dias").textContent = "Son " + Math.round((hoy - inicio) / diaEnMs) + " días contigo.";
+  }
+  pintarContador();
+  boton.addEventListener("click", pintarContador);
+
+  datos.momentos.forEach((momento) => {
+    const item = crear("li");
+    if (momento.fecha) {
+      const [a, me, d] = momento.fecha.split("-").map(Number);
+      item.append(crear("time", "", new Date(a, me - 1, d).toLocaleDateString("es-ES", formatos.larga)));
+    }
+    item.append(crear("h3", "", momento.titulo), crear("p", "", momento.texto));
+    $("#momentos").append(item);
+  });
+  for (let i = 0; i < datos.huecosMomentos; i++) {
+    $("#momentos").append(crear("li", "hilo__hueco", "Un momento por añadir"));
+  }
+
+  /* ---------- Motivos ---------- */
+  const abiertos = new Set();
+  datos.motivos.forEach((motivo, i) => {
+    const item = crear("li", "carta-motivo");
+    const sobre = crear("button", "carta-motivo__boton");
+    sobre.type = "button";
+    sobre.setAttribute("aria-expanded", "false");
+    const etiqueta = crear("span", "carta-motivo__numero", "Motivo " + (i + 1));
+    const texto = crear("span", "carta-motivo__texto", motivo);
+    texto.hidden = true;
+    sobre.append(etiqueta, texto);
+    sobre.addEventListener("click", () => {
+      const abrir = texto.hidden;
+      texto.hidden = !abrir;
+      sobre.setAttribute("aria-expanded", String(abrir));
+      item.classList.toggle("carta-motivo--abierta", abrir);
+      abiertos.add(i);
+      const total = datos.motivos.length;
+      $("#cuenta").textContent = abiertos.size === total
+        ? "Ya los has abierto todos, mi amor."
+        : "Has abierto " + abiertos.size + " de " + total;
+    });
+    item.append(sobre);
+    $("#sobres").append(item);
+  });
+
   // Cada capítulo aparece al llegar a él. Sin soporte, se ve todo directamente.
   if ("IntersectionObserver" in window) {
     const observador = new IntersectionObserver((entradas) => {
@@ -85,7 +148,6 @@
   /* ---------- Apertura ---------- */
   const portada = $("#portada");
   const contenido = $("#contenido");
-  const boton = $("#abrir");
   const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function mostrarContenido() {
