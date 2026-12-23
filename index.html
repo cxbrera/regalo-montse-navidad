@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A0A12">
+  <!-- Evita que el regalo aparezca en buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nuestro pedacito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cerrado">
+
+  <noscript><p class="aviso">Para abrir este regalo activa JavaScript en el navegador.</p></noscript>
+
+  <!-- ========== PORTADA ========== -->
+  <div id="portada" class="portada">
+    <header class="portada__cabecera">
+      <p class="portada__dedicatoria" data-texto="portada.dedicatoria"></p>
+      <h1 class="portada__nombre" data-texto="pareja.ella.nombre"></h1>
+      <p class="portada__titulo" data-texto="titulo"></p>
+    </header>
+
+    <div class="sobre" id="sobre" aria-hidden="true">
+      <div class="sobre__fondo"></div>
+      <div class="sobre__carta">
+        <p class="sobre__saludo" data-texto="portada.saludoCarta"></p>
+        <p class="sobre__nombre" data-texto="pareja.ella.nombre"></p>
+        <p class="sobre__fecha" data-fecha="corta"></p>
+      </div>
+      <div class="sobre__frente"></div>
+      <div class="sobre__solapa"></div>
+      <div class="sobre__sello"><span data-texto="portada.sello"></span></div>
+    </div>
+
+    <footer class="portada__pie">
+      <p class="portada__desde"><span data-texto="portada.desde"></span> <time data-fecha="larga"></time></p>
+      <button type="button" class="boton" id="abrir" data-texto="portada.boton"></button>
+    </footer>
+  </div>
+
+  <!-- ========== CONTENIDO ========== -->
+  <main id="contenido" class="contenido" inert>
+    <section class="prologo" aria-labelledby="prologo-titulo">
+      <h2 id="prologo-titulo" tabindex="-1" data-texto="prologo.titulo"></h2>
+      <p data-texto="prologo.texto"></p>
+      <ol class="indice" id="indice"></ol>
+      <button type="button" class="enlace" id="cerrar" data-texto="prologo.cerrar"></button>
+    </section>
+
+    <!-- Huecos de las siguientes fases. Permanecen ocultos hasta desarrollarlos. -->
+    <section id="historia" hidden></section>
+    <section id="linea-tiempo" hidden></section>
+    <section id="galeria" hidden></section>
+    <section id="motivos" hidden></section>
+    <section id="cancion" hidden></section>
+    <section id="juego" hidden></section>
+    <section id="carta" hidden></section>
+  </main>
+
+  <!-- data.js debe cargarse siempre el primero -->
+  <script src="js/data.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
