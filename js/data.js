@@ -35,12 +35,12 @@ window.DATOS = {
     { id: "galeria",      nombre: "Nuestras fotos",                  listo: false },
     { id: "motivos",      nombre: "Motivos por los que te quiero",    listo: true },
     { id: "cancion",      nombre: "Nuestra canción",                 listo: false },
-    { id: "juego",        nombre: "¿Cuánto nos conocemos, Peque?",   listo: false },
+    { id: "juego",        nombre: "¿Cuánto nos conocemos, Peque?",   listo: true },
     { id: "carta",        nombre: "Una carta para ti",               listo: false }
   ],
 
   // ----- Se rellenarán en las siguientes fases -----
-  // Para poner una foto: foto: "assets/fotos/01.jpg"
+  // Para poner una foto: foto: ""
   historia: [
     {
       numero: "Capítulo uno",
@@ -50,7 +50,7 @@ window.DATOS = {
         "Aquel día nos flechamos los dos.",
         "Por la noche, al llegar a casa, me atreví a escribirte. Y empezamos a hablar."
       ],
-      foto: "", pie: "Parque Sur", alt: "Foto del capítulo uno"
+      foto: "", pie: "De vuelta en el Parque Sur", alt: "Foto del capítulo uno"
     },
     {
       numero: "Capítulo dos",
@@ -59,7 +59,7 @@ window.DATOS = {
         "Yo siempre intentaba sacar algún tema de conversación, para seguir hablando contigo.",
         "Y poco a poco, a ti y a mí nos fue creciendo algo por dentro."
       ],
-      foto: "", pie: "Nuestros primeros días", alt: "Foto del capítulo dos"
+      foto: "", pie: "Contigo", alt: "Foto del capítulo dos"
     },
     {
       numero: "Capítulo tres",
@@ -69,7 +69,7 @@ window.DATOS = {
         "Nació de lo que sentíamos, de cómo nos tratábamos y de cómo nos hacíamos sentir.",
         "De vez en cuando quedábamos para vernos. Y los dos íbamos siempre nerviosos."
       ],
-      foto: "", pie: "Con los nervios de siempre", alt: "Foto del capítulo tres"
+      foto: "", pie: "Tú y yo", alt: "Foto del capítulo tres"
     },
     {
       numero: "Capítulo cuatro",
@@ -78,7 +78,7 @@ window.DATOS = {
         "Ese día te pedí salir.",
         "Y ahí empezó, oficialmente, lo nuestro."
       ],
-      foto: "", pie: "Tu nene y tu peque", alt: "Foto del capítulo cuatro"
+      foto: "", pie: "Los bebitos juntitos", alt: "Foto del capítulo cuatro"
     }
   ],
   historiaFinal: "Y esto, peque, continuará.",
@@ -91,8 +91,7 @@ window.DATOS = {
   huecosMomentos: 2,   // huecos visibles para momentos por añadir; pon 0 para quitarlos
 
   // ----- Preparado para las siguientes fases -----
-  fotos: [],      // { archivo: "assets/fotos/01.jpg", pie: "", alt: "" }
-  huecosFotos: 8,
+  fotos: [],
   motivos: [
     "Me encantan tus ojos.",
     "Me encanta cómo me tratas, como si fuera tu bebé.",
@@ -107,7 +106,17 @@ window.DATOS = {
   ],
   totalMotivos: 10,
   cancion: { titulo: "", artista: "", spotify: "" },   // pega el enlace de Spotify
-  preguntas: [],  // { pregunta: "", opciones: ["", "", ""], correcta: 0 }  (0 = primera)
+  // correcta: 0 = primera opción (en la web se muestran desordenadas)
+  // Frases al responder; se van turnando
+  frasesAcierto: ["mu bieee", "mu biee mi bebé"],
+  frasesFallo: ["caaasii", "esa no bobita"],
+  preguntas: [
+    { pregunta: "¿Qué parte de ti me encanta?", opciones: ["Tus ojos", "Tus pies", "Tus uñas"], correcta: 0 },
+    { pregunta: "¿Qué plan nunca te voy a decir que no?", opciones: ["Ir a un buffet", "Ir al cine", "Ir a la playa"], correcta: 0 },
+    { pregunta: "¿Cuál es mi capricho favorito?", opciones: ["Los videojuegos", "Las zapatillas", "Los perfumes"], correcta: 0 },
+    { pregunta: "¿Quién pide perdón primero?", opciones: ["Yo 😛", "Tú, mi peque", "Ninguno de los dos"], correcta: 0 },
+    { pregunta: "¿Qué es lo primero que voy a buscar en el buffet?", opciones: ["Las croquetas", "La pizza", "El sushi"], correcta: 0 }
+  ],
   carta: []       // un párrafo por línea
 
 };

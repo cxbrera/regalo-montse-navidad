@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body class="cerrado">
 
@@ -63,7 +63,14 @@
       <p class="tiempo__total" id="total-dias"></p>
       <ol class="hilo" id="momentos"></ol>
     </section>
-    <section id="galeria" hidden></section>
+    <section id="galeria" class="galeria" aria-labelledby="galeria-titulo">
+      <h2 id="galeria-titulo">Nuestras fotos</h2>
+      <div class="galeria__rejilla" id="galeria-rejilla"></div>
+      <dialog class="visor" id="visor" aria-label="Foto ampliada">
+        <img id="visor-img" alt="">
+        <button type="button" class="boton" id="visor-cerrar">Cerrar</button>
+      </dialog>
+    </section>
     <section id="motivos" class="motivos" aria-labelledby="motivos-titulo">
       <h2 id="motivos-titulo">Motivos por los que te quiero</h2>
       <p class="motivos__ayuda">Toca cada sobre, peque.</p>
@@ -71,15 +78,22 @@
       <p class="motivos__cuenta" id="cuenta" aria-live="polite"></p>
     </section>
     <section id="cancion" hidden></section>
-    <section id="juego" hidden></section>
+    <section id="juego" class="juego" aria-labelledby="juego-titulo">
+      <h2 id="juego-titulo">¿Cuánto nos conocemos, Peque?</h2>
+      <p class="juego__paso" id="juego-paso"></p>
+      <p class="juego__pregunta" id="juego-pregunta" tabindex="-1"></p>
+      <div class="juego__opciones" id="juego-opciones"></div>
+      <p class="juego__respuesta" id="juego-respuesta" aria-live="polite"></p>
+      <button type="button" class="boton" id="juego-seguir" hidden></button>
+    </section>
     <section id="carta" hidden></section>
   </main>
 
   <!-- data.js debe cargarse siempre el primero -->
-  <script src="js/data.js?v=4"></script>
-  <script src="js/gallery.js"></script>
+  <script src="js/data.js?v=7"></script>
+  <script src="js/gallery.js?v=7"></script>
   <script src="js/player.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/game.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>

@@ -48,23 +48,21 @@
 
   datos.historia.forEach((cap) => {
     const articulo = crear("article", "capitulo");
-    const foto = crear("figure", "capitulo__foto");
-    if (cap.foto) {
-      const img = crear("img");
-      img.src = cap.foto;
-      img.alt = cap.alt;
-      img.loading = "lazy";
-      foto.append(img);
-    } else {
-      foto.append(crear("div", "capitulo__hueco", "Aquí va una foto nuestra"));
-    }
-    foto.append(crear("figcaption", "", cap.pie));
-
     const texto = crear("div", "capitulo__texto");
     texto.append(crear("p", "capitulo__numero", cap.numero), crear("h3", "", cap.titulo));
     cap.parrafos.forEach((p) => texto.append(crear("p", "", p)));
 
-    articulo.append(foto, texto);
+    // Sin foto no se muestra ningún hueco
+    if (cap.foto) {
+      const foto = crear("figure", "capitulo__foto");
+      const img = crear("img");
+      img.src = cap.foto;
+      img.alt = cap.alt;
+      img.loading = "lazy";
+      foto.append(img, crear("figcaption", "", cap.pie));
+      articulo.append(foto);
+    }
+    articulo.append(texto);
     $("#capitulos").append(articulo);
   });
 
