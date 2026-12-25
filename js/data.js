@@ -31,7 +31,7 @@ window.DATOS = {
   // Índice de la web. Pon "listo: true" cuando la sección exista.
   secciones: [
     { id: "historia",     nombre: "Nuestra historia",                listo: true },
-    { id: "linea-tiempo", nombre: "Nuestro tiempo juntos",           listo: false },
+    { id: "linea-tiempo", nombre: "Nuestro tiempo juntos",           listo: true },
     { id: "galeria",      nombre: "Nuestras fotos",                  listo: false },
     { id: "motivos",      nombre: "Motivos por los que te quiero",    listo: true },
     { id: "cancion",      nombre: "Nuestra canción",                 listo: true },
@@ -86,9 +86,12 @@ window.DATOS = {
   momentos: [
     { fecha: "", titulo: "Parque Sur", texto: "Coincidimos por casualidad y nos flechamos." },
     { fecha: "", titulo: "Aquella noche", texto: "Llegué a casa y me atreví a escribirte." },
-    { fecha: "2025-01-25", titulo: "Lo nuestro", texto: "Te pedí salir." }
+    { fecha: "2025-01-05", titulo: "Nuestro primer beso", texto: "" },
+    { fecha: "2025-01-06", titulo: "Nuestro primer «te quiero»", texto: "Y nuestro primer «te amo»." },
+    { fecha: "2025-01-25", titulo: "Lo nuestro", texto: "Te pedí salir." },
+    { fecha: "2025-02-22", titulo: "Conocí a tu familia", texto: "Y cené en tu casa." }
   ],
-  huecosMomentos: 2,   // huecos visibles para momentos por añadir; pon 0 para quitarlos
+  huecosMomentos: 0,
 
   // ----- Preparado para las siguientes fases -----
   fotos: [],
