@@ -48,21 +48,23 @@
 
   datos.historia.forEach((cap) => {
     const articulo = crear("article", "capitulo");
-    const texto = crear("div", "capitulo__texto");
-    texto.append(crear("p", "capitulo__numero", cap.numero), crear("h3", "", cap.titulo));
-    cap.parrafos.forEach((p) => texto.append(crear("p", "", p)));
-
-    // Sin foto no se muestra ningún hueco
+    const foto = crear("figure", "capitulo__foto");
     if (cap.foto) {
-      const foto = crear("figure", "capitulo__foto");
       const img = crear("img");
       img.src = cap.foto;
       img.alt = cap.alt;
       img.loading = "lazy";
-      foto.append(img, crear("figcaption", "", cap.pie));
-      articulo.append(foto);
+      foto.append(img);
+    } else {
+      foto.append(crear("div", "capitulo__hueco", "Aquí va una foto nuestra"));
     }
-    articulo.append(texto);
+    foto.append(crear("figcaption", "", cap.pie));
+
+    const texto = crear("div", "capitulo__texto");
+    texto.append(crear("p", "capitulo__numero", cap.numero), crear("h3", "", cap.titulo));
+    cap.parrafos.forEach((p) => texto.append(crear("p", "", p)));
+
+    articulo.append(foto, texto);
     $("#capitulos").append(articulo);
   });
 
@@ -126,6 +128,19 @@
     });
     item.append(sobre);
     $("#sobres").append(item);
+  });
+
+  /* ---------- Carta final ---------- */
+  datos.carta.forEach((parrafo) => $("#carta-papel").append(crear("p", "", parrafo)));
+  $("#carta-abrir").addEventListener("click", () => {
+    const sobre = $("#carta-abrir");
+    sobre.setAttribute("aria-expanded", "true");
+    sobre.classList.add("final__sobre--abierto");
+    setTimeout(() => {
+      sobre.hidden = true;
+      $("#carta-papel").hidden = false;
+      $("#carta-papel").focus({ preventScroll: true });
+    }, sinMovimiento.matches ? 0 : 700);
   });
 
   // Cada capítulo aparece al llegar a él. Sin soporte, se ve todo directamente.

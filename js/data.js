@@ -32,15 +32,15 @@ window.DATOS = {
   secciones: [
     { id: "historia",     nombre: "Nuestra historia",                listo: true },
     { id: "linea-tiempo", nombre: "Nuestro tiempo juntos",           listo: true },
-    { id: "galeria",      nombre: "Nuestras fotos",                  listo: false },
+    { id: "galeria",      nombre: "Nuestras fotos",                  listo: true },
     { id: "motivos",      nombre: "Motivos por los que te quiero",    listo: true },
     { id: "cancion",      nombre: "Nuestra canción",                 listo: true },
     { id: "juego",        nombre: "¿Cuánto nos conocemos, Peque?",   listo: true },
-    { id: "carta",        nombre: "Una carta para ti",               listo: false }
+    { id: "carta",        nombre: "Una carta para ti",               listo: true }
   ],
 
   // ----- Se rellenarán en las siguientes fases -----
-  // Para poner una foto: foto: ""
+  // Para poner una foto: foto: "assets/fotos/01.jpg"
   historia: [
     {
       numero: "Capítulo uno",
@@ -50,7 +50,7 @@ window.DATOS = {
         "Aquel día nos flechamos los dos.",
         "Por la noche, al llegar a casa, me atreví a escribirte. Y empezamos a hablar."
       ],
-      foto: "", pie: "De vuelta en el Parque Sur", alt: "Foto del capítulo uno"
+      foto: "assets/fotos/parque-sur.jpg", pie: "De vuelta en el Parque Sur", alt: "Foto del capítulo uno"
     },
     {
       numero: "Capítulo dos",
@@ -59,7 +59,7 @@ window.DATOS = {
         "Yo siempre intentaba sacar algún tema de conversación, para seguir hablando contigo.",
         "Y poco a poco, a ti y a mí nos fue creciendo algo por dentro."
       ],
-      foto: "", pie: "Contigo", alt: "Foto del capítulo dos"
+      foto: "assets/fotos/espejo-blanco.jpg", pie: "Contigo", alt: "Foto del capítulo dos"
     },
     {
       numero: "Capítulo tres",
@@ -69,7 +69,7 @@ window.DATOS = {
         "Nació de lo que sentíamos, de cómo nos tratábamos y de cómo nos hacíamos sentir.",
         "De vez en cuando quedábamos para vernos. Y los dos íbamos siempre nerviosos."
       ],
-      foto: "", pie: "Tú y yo", alt: "Foto del capítulo tres"
+      foto: "assets/fotos/blanco-y-negro.jpg", pie: "Tú y yo", alt: "Foto del capítulo tres"
     },
     {
       numero: "Capítulo cuatro",
@@ -78,7 +78,7 @@ window.DATOS = {
         "Ese día te pedí salir.",
         "Y ahí empezó, oficialmente, lo nuestro."
       ],
-      foto: "", pie: "Los bebitos juntitos", alt: "Foto del capítulo cuatro"
+      foto: "assets/fotos/beso-espejo.jpg", pie: "Los bebitos juntitos", alt: "Foto del capítulo cuatro"
     }
   ],
   historiaFinal: "Y esto, peque, continuará.",
@@ -94,7 +94,11 @@ window.DATOS = {
   huecosMomentos: 0,
 
   // ----- Preparado para las siguientes fases -----
-  fotos: [],
+  fotos: [
+    { archivo: "assets/fotos/sofa.jpg", pie: "", alt: "Javier besando a Montse en la mejilla" },
+    { archivo: "assets/fotos/abrazo.jpg", pie: "", alt: "Montse abrazando a Javier" },
+    { archivo: "assets/fotos/espejo-abrazo.jpg", pie: "", alt: "Abrazo frente al espejo" }
+  ],
   motivos: [
     "Me encantan tus ojos.",
     "Me encanta cómo me tratas, como si fuera tu bebé.",
@@ -120,6 +124,14 @@ window.DATOS = {
     { pregunta: "¿Quién pide perdón primero?", opciones: ["Yo 😛", "Tú, mi peque", "Ninguno de los dos"], correcta: 0 },
     { pregunta: "¿Qué es lo primero que voy a buscar en el buffet?", opciones: ["Las croquetas", "La pizza", "El sushi"], correcta: 0 }
   ],
-  carta: []       // un párrafo por línea
+  carta: [
+    "Holaaa pequee:",
+    "Ya es Navidad y quería tomarme el tiempo que estuve sin vernos para poder hacerte esta sorpresita, porque sé que aunq sea una bobada, te va a encantar.",
+    "Bueno mi amor, que más voy a decirte. Sabes de sobra lo agradecido que estoy contigo por todo lo que has hecho y haces por mí bebé, por siempre haberme elegido a pesar de todo y estar ahí en cualquier momento.",
+    "Sé que no soy el mejor novio, pero cada día que pasa me esfuerzo para poder serlo y que vivas totalmente tranquila, porque es lo que mereces.",
+    "Y como es Navidad, también quiero darle las gracias a toda tu familia. Siempre se han preocupado por mí, me han abierto las puertas de su casa, me han puesto un plato de comida y nunca me han faltado el respeto. Ojalá poder ir ya con ustedes a Paraguay a conocer a los demás.",
+    "Bueno peque, creo que iré dejando la carta aquí, porque por muy bonito que sea ya no sé qué más decirte, porque soy muy mono y siempre te digo cositas jiji.",
+    "Feliz Navidad, te amu hasta el infinito y muchísimo más allá mi princesa hermosa y preciosa ❤️"
+  ]
 
 };

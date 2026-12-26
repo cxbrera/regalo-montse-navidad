@@ -92,7 +92,13 @@
       <p class="juego__respuesta" id="juego-respuesta" aria-live="polite"></p>
       <button type="button" class="boton" id="juego-seguir" hidden></button>
     </section>
-    <section id="carta" hidden></section>
+    <section id="carta" class="final" aria-labelledby="carta-titulo">
+      <h2 id="carta-titulo">Una carta para ti</h2>
+      <button type="button" class="final__sobre" id="carta-abrir" aria-expanded="false" aria-controls="carta-papel">
+        <span>Toca para abrirla</span>
+      </button>
+      <article class="final__papel" id="carta-papel" tabindex="-1" hidden></article>
+    </section>
   </main>
 
   <!-- data.js debe cargarse siempre el primero -->
