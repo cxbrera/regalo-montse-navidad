@@ -247,6 +247,7 @@ html { scroll-behavior: smooth; }
 .vinilo span { display: grid; place-items: center; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--rosa); color: var(--noche); font: 600 1.3rem var(--titulos); }
 .cancion__nombre { font: 600 2rem/1.2 var(--titulos); }
 .cancion__artista { margin-bottom: 1.75rem; color: var(--rosa); }
+.cancion__reproductor { display: block; width: min(100%, 24rem); margin: 0 auto 1.5rem; border: 0; border-radius: 12px; }
 .cancion__enlace { display: inline-block; text-decoration: none; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
